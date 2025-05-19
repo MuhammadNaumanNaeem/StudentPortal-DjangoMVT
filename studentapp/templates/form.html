@@ -1,101 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8" />
-    <title>Student Form</title>
-    <style>
-        body {
-            margin: 0;
-            font-family: Arial, sans-serif;
-            background-color: #f4f6f8;
-        }
+  <title>Add Student</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
 
-        header {
-            background-color: #007bff;
-            padding: 20px 0;
-            text-align: center;
-            color: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-        }
+    .form-container {
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      width: 400px;
+    }
 
-        main {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-        }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
 
-        form {
-            background: white;
-            padding: 30px 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-            width: 350px;
-        }
+    form {
+      display: flex;
+      flex-direction: column;
+    }
 
-        h2 {
-            margin-bottom: 20px;
-            text-align: center;
-            color: #333;
-        }
+    label {
+      margin-top: 10px;
+      font-weight: bold;
+    }
 
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        select,
-        textarea,
-        input[type="file"] {
-            width: 100%;
-            padding: 12px 15px;
-            margin: 10px 0 20px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 16px;
-            box-sizing: border-box;
-            transition: border-color 0.3s ease;
-        }
+    input, textarea, select {
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-top: 5px;
+      font-size: 14px;
+    }
 
-        input:focus,
-        select:focus,
-        textarea:focus {
-            border-color: #007bff;
-            outline: none;
-        }
+    button {
+      margin-top: 20px;
+      padding: 10px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
 
-        textarea {
-            resize: vertical;
-        }
-
-        button {
-            width: 100%;
-            padding: 15px 0;
-            font-size: 16px;
-            border: none;
-            border-radius: 8px;
-            background-color: #007bff;
-            color: white;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
-
-        button:hover {
-            background-color: #0056b3;
-        }
-    </style>
+    button:hover {
+      background: #0056b3;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Student Portal</h1>
-    </header>
-
-    <main>
-        <form method="POST" enctype="multipart/form-data">
-            {% csrf_token %}
-            <h2>Student Form</h2>
-            {{ form.as_p }}
-            <button type="submit">Submit</button>
-        </form>
-    </main>
+  <div class="form-container">
+    <h2>Add Student</h2>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Submit</button>
+    </form>
+  </div>
 </body>
 </html>
